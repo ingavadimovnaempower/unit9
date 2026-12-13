@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 9: Cause and Effect — Academic Writing Theory &amp; Structure Aid</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-accent: #2563eb;
+      --cause-bg: #dbeafe;
+      --cause-border: #3b82f6;
+      --cause-text: #1e3a8a;
+      --effect-bg: #ccfbf1;
+      --effect-border: #14b8a6;
+      --effect-text: #115e59;
+      --conn-bg: #fef3c7;
+      --conn-border: #f59e0b;
+      --conn-text: #92400e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success: #15803d;
+      --error: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 2.25rem 2rem;
+      border-radius: 14px;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .unit-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      color: #e0f2fe;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 0.65rem;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 760px;
+    }
+
+    .toc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+      background: var(--card);
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .toc-nav a {
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--primary);
+      background: #eff6ff;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      transition: background 0.15s;
+    }
+
+    .toc-nav a:hover {
+      background: #dbeafe;
+    }
+
+    section.card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.75rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    section.card h2 {
+      font-size: 1.35rem;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      align-items: center;
+    }
+
+    .pill-cause {
+      background: var(--cause-bg);
+      color: var(--cause-text);
+      border: 1px solid var(--cause-border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .pill-conn {
+      background: var(--conn-bg);
+      color: var(--conn-text);
+      border: 1px solid var(--conn-border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 5px;
+      font-weight: 600;
+    }
+
+    .pill-effect {
+      background: var(--effect-bg);
+      color: var(--effect-text);
+      border: 1px solid var(--effect-border);
+      padding: 0.2rem 0.65rem;
+      border-radius: 5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+
+    .timeline-wrapper {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0.75rem;
+      align-items: stretch;
+      margin: 1.25rem 0;
+    }
+
+    @media (max-width: 760px) {
+      .timeline-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .timeline-arrow {
+        transform: rotate(90deg);
+        text-align: center;
+      }
+    }
+
+    .timeline-box {
+      border-radius: 10px;
+      padding: 1.1rem;
+      border: 1px solid var(--border);
+    }
+
+    .timeline-box.past {
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+
+    .timeline-box.present {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .timeline-box.future {
+      background: #f0fdfa;
+      border-color: #5eead4;
+    }
+
+    .timeline-box h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-box ul {
+      list-style: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+
+    .timeline-box ul li {
+      padding: 0.2rem 0;
+    }
+
+    .timeline-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-accent);
+    }
+
+    .example-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    .example-table th,
+    .example-table td {
+      border: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    .example-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .td-cause {
+      background: #eff6ff;
+      color: var(--cause-text);
+      font-weight: 600;
+    }
+
+    .td-conn {
+      background: #fffbeb;
+      color: var(--conn-text);
+      font-weight: 600;
+    }
+
+    .td-effect {
+      background: #f0fdfa;
+      color: var(--effect-text);
+      font-weight: 600;
+      text-decoration: underline;
+    }
+
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .order-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 1rem 1.15rem;
+    }
+
+    .order-card h4 {
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .aid-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .filter-btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .matrix-table tr {
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .matrix-table td {
+      padding: 0.85rem 0.9rem;
+      border: 1px solid #cbd5e1;
+      vertical-align: middle;
+    }
+
+    .pattern-label {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .cell-cause {
+      background-color: #eff6ff;
+      color: #1e3a8a;
+      font-weight: 600;
+    }
+
+    .cell-marker {
+      background-color: #fffbeb;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .cell-effect {
+      background-color: #f0fdfa;
+      color: #115e59;
+      font-weight: 600;
+    }
+
+    .footnote-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 0.75rem;
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .rule-box {
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--primary-accent);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+      background: #fcfdff;
+    }
+
+    .rule-box h3 {
+      font-size: 1rem;
+      color: #0f172a;
+      margin-bottom: 0.45rem;
+    }
+
+    .rule-box p {
+      font-size: 0.91rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .bad {
+      color: var(--error);
+      font-weight: 600;
+      font-size: 0.89rem;
+    }
+
+    .good {
+      color: var(--success);
+      font-weight: 600;
+      font-size: 0.89rem;
+    }
+
+    .loop-chain {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      background: #f1f5f9;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .loop-node {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      color: #0f172a;
+    }
+
+    .loop-arrow {
+      color: var(--primary-accent);
+      font-weight: 800;
+    }
+
+    .builder-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .builder-controls label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: #334155;
+    }
+
+    .builder-controls select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      font-size: 0.93rem;
+      background: #ffffff;
+    }
+
+    .builder-output {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 1.15rem 1.35rem;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .builder-output .hl-cause {
+      color: #93c5fd;
+      font-weight: 700;
+    }
+
+    .builder-output .hl-marker {
+      color: #fcd34d;
+      font-weight: 700;
+    }
+
+    .builder-output .hl-effect {
+      color: #5eead4;
+      font-weight: 700;
+    }
+
+    .builder-note {
+      margin-top: 0.5rem;
+      font-size: 0.86rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="unit-tag">Academic Writing • Unit 9 Reference Guide</div>
+      <h1>Cause and Effect in Academic &amp; Scientific English</h1>
+      <p>Complete grammar theory, sentence-order patterns, connective structures, and circular feedback loops from Unit 9 (Pages 58–63).</p>
+    </header>
+
+    <nav class="toc-nav">
+      <a href="#concept">1. Core Relationship &amp; Timeline</a>
+      <a href="#structure-aid">2. Structure &amp; Vocabulary Aid</a>
+      <a href="#grammar-rules">3. Clause vs. Noun Phrase Rules</a>
+      <a href="#feedback-loops">4. Multiple Effects &amp; Circular Loops</a>
+      <a href="#interactive-lab">5. Interactive Structure Explorer</a>
+    </nav>
+
+    <section id="concept" class="card">
+      <h2>1. The Cause-and-Effect Relationship</h2>
+      <p class="section-lead">
+        In academic writing, events and actions are frequently linked with their cause and effect across time or logical sequence.
+      </p>
+
+      <div class="timeline-wrapper">
+        <div class="timeline-box past">
+          <h3>Back in Time or Sequence</h3>
+          <ul>
+            <li>Cause</li>
+            <li>Reason</li>
+          </ul>
+        </div>
+        <div class="timeline-arrow">&rarr;</div>
+        <div class="timeline-box present">
+          <h3>Core Subject</h3>
+          <ul>
+            <li>Event</li>
+            <li>Situation</li>
+            <li>Action</li>
+            <li>Idea</li>
+            <li>Problem</li>
+          </ul>
+        </div>
+        <div class="timeline-arrow">&rarr;</div>
+        <div class="timeline-box future">
+          <h3>Forward in Time or Sequence</h3>
+          <ul>
+            <li>Effect</li>
+            <li>Consequence</li>
+            <li>Result</li>
+            <li>Solution</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="legend">
+        <span>Color Coding Key:</span>
+        <span class="pill-cause">Cause (Shaded Blue)</span>
+        <span class="pill-conn">Connective / Verb Marker</span>
+        <span class="pill-effect">Effect (Underlined Teal)</span>
+      </div>
+
+      <table class="example-table">
+        <thead>
+          <tr>
+            <th style="width: 34%;">Cause</th>
+            <th style="width: 26%;">Connective / Marker</th>
+            <th style="width: 40%;">Effect</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="td-cause">Heat</td>
+            <td class="td-conn">causes</td>
+            <td class="td-effect">iron to expand.</td>
+          </tr>
+          <tr>
+            <td class="td-cause">Prices rose.</td>
+            <td class="td-conn">As a result</td>
+            <td class="td-effect">fewer goods were sold.</td>
+          </tr>
+          <tr>
+            <td class="td-effect">Any marks on the leaves are probably</td>
+            <td class="td-conn">due to</td>
+            <td class="td-cause">the same virus.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="order-grid">
+        <div class="order-card">
+          <h4>Pattern 1: Cause-First Order (Active)</h4>
+          <p><span class="pill-cause">X (cause)</span> &rarr; <strong>causes</strong> <em>(active verb)</em> &rarr; <span class="pill-effect">Y (effect)</span></p>
+          <p style="font-size: 0.89rem; color: var(--muted); margin-top: 0.35rem;">Sometimes the cause is named before the effect to highlight what initiated the action.</p>
+        </div>
+        <div class="order-card">
+          <h4>Pattern 2: Effect-First Order (Passive)</h4>
+          <p><span class="pill-effect">Y (effect)</span> &rarr; <strong>is caused by</strong> <em>(passive verb)</em> &rarr; <span class="pill-cause">X (cause)</span></p>
+          <p style="font-size: 0.89rem; color: var(--muted); margin-top: 0.35rem;">Sometimes the effect is named first to foreground the observed outcome.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="structure-aid" class="card">
+      <h2>2. Structure and Vocabulary Aid — Cause-Effect Relationships</h2>
+      <p class="section-lead">
+        Look carefully at the connectives and markers of cause-effect relationships below. Notice how each fits into a sentence construction (<span class="pill-cause">shaded blue = cause</span>).
+      </p>
+
+      <div class="aid-filter">
+        <button type="button" class="filter-btn active" data-filter="all">Show All 9 Patterns</button>
+        <button type="button" class="filter-btn" data-filter="noun-lead">Noun Lead-Ins</button>
+        <button type="button" class="filter-btn" data-filter="adverbs">Transition Adverbs</button>
+        <button type="button" class="filter-btn" data-filter="clauses">Subordinating Clauses</button>
+        <button type="button" class="filter-btn" data-filter="verbs">Verbs &amp; Prepositions</button>
+      </div>
+
+      <table class="matrix-table" id="aidMatrix">
+        <tbody>
+          <tr data-cat="noun-lead">
+            <td style="width: 34%;">
+              <span class="pattern-label">1. Noun Phrase Lead-In (Effect &rarr; Cause)</span>
+              The <strong>cause of</strong> / <strong>reason for</strong> <span class="pill-effect">higher prices</span>
+            </td>
+            <td class="cell-marker" style="width: 24%;">was</td>
+            <td class="cell-cause" style="width: 42%;">an increase in demand.</td>
+          </tr>
+
+          <tr data-cat="noun-lead">
+            <td>
+              <span class="pattern-label">2. Noun Phrase Lead-In (Cause &rarr; Effect)</span>
+              The / One <strong>effect</strong> / <strong>consequence</strong> / <strong>result</strong> of <span class="pill-cause">an increase in demand</span>
+            </td>
+            <td class="cell-marker">is</td>
+            <td class="cell-effect">
+              higher prices.<br />
+              to raise / increase prices.
+            </td>
+          </tr>
+
+          <tr data-cat="adverbs">
+            <td class="cell-cause">
+              <span class="pattern-label">3. Conjunctive Adverbs (Cause &rarr; Effect)</span>
+              The demand has increased (;)
+            </td>
+            <td class="cell-marker">
+              Therefore,<br />
+              So,<br />
+              As a result / consequence,<br />
+              Accordingly,<br />
+              Consequently,<br />
+              Because of this,<br />
+              Thus,<br />
+              Hence,<br />
+              For this reason,<br />
+              *Now,
+            </td>
+            <td class="cell-effect">the prices are higher.</td>
+          </tr>
+
+          <tr data-cat="clauses">
+            <td class="cell-marker">
+              <span class="pattern-label">4. Subordinating Conjunctions (Cause &rarr; Effect)</span>
+              Because<br />
+              As<br />
+              Since<br />
+              *Now (that)
+            </td>
+            <td class="cell-cause">the demand has increased,</td>
+            <td class="cell-effect">the prices are higher.</td>
+          </tr>
+
+          <tr data-cat="verbs">
+            <td class="cell-cause">
+              <span class="pattern-label">5. Active Causal Verbs (Cause &rarr; Effect)</span>
+              An increase in demand (often)
+            </td>
+            <td class="cell-marker">
+              causes<br />
+              results in<br />
+              leads to<br />
+              produces
+            </td>
+            <td class="cell-effect">higher prices.</td>
+          </tr>
+
+          <tr data-cat="verbs">
+            <td class="cell-effect">
+              <span class="pattern-label">6. Passive / Adjectival Markers (Effect &rarr; Cause)</span>
+              Higher prices are (often)
+            </td>
+            <td class="cell-marker">
+              caused by<br />
+              due to<br />
+              because of
+            </td>
+            <td class="cell-cause">an increase in demand.</td>
+          </tr>
+
+          <tr data-cat="verbs">
+            <td class="cell-effect">
+              <span class="pattern-label">7. Prepositional Phrases (Effect &rarr; Cause)</span>
+              The prices are higher
+            </td>
+            <td class="cell-marker">
+              because of<br />
+              as a result of<br />
+              on account of<br />
+              owing to<br />
+              through
+            </td>
+            <td class="cell-cause">an increase in demand.</td>
+          </tr>
+
+          <tr data-cat="clauses">
+            <td class="cell-effect">
+              <span class="pattern-label">8. Subordinating Clauses (Effect &rarr; Cause)</span>
+              The prices are higher
+            </td>
+            <td class="cell-marker">because / since / as</td>
+            <td class="cell-cause">
+              there is an increase in demand.<br />
+              the demand has increased.
+            </td>
+          </tr>
+
+          <tr data-cat="clauses">
+            <td class="cell-marker">
+              <span class="pattern-label">9. Conditional Cause-Effect (General Rules)</span>
+              When<br />
+              If
+            </td>
+            <td class="cell-cause">there is an increase in demand,</td>
+            <td class="cell-effect">(then) prices rise.</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="footnote-note">* Note: <strong>Now</strong> and <strong>Now (that)</strong> include a present-time element in their meaning.</p>
+    </section>
+
+    <section id="grammar-rules" class="card">
+      <h2>3. Essential Grammar &amp; Punctuation Rules</h2>
+      <p class="section-lead">
+        Take care to distinguish between markers followed by a <strong>noun phrase</strong> and markers followed by a <strong>finite clause</strong> (Subject + Verb).
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-box">
+          <h3>Rule 1: Prepositions + Noun Phrase</h3>
+          <p><strong>because of, due to, owing to, on account of, as a result of, through</strong> must be followed by a noun phrase or gerund (<em>-ing</em>).</p>
+          <p class="bad">&#10007; The accident occurred <strong>because of</strong> the road was icy.</p>
+          <p class="good">&#10003; The accident occurred <strong>because of</strong> the icy road conditions.</p>
+        </div>
+
+        <div class="rule-box">
+          <h3>Rule 2: Conjunctions + Full Clause</h3>
+          <p><strong>because, since, as, now (that), when, if</strong> introduce a full clause with a subject and verb.</p>
+          <p class="bad">&#10007; He passed his examination <strong>because</strong> hard work.</p>
+          <p class="good">&#10003; He passed his examination <strong>because</strong> he worked hard.</p>
+        </div>
+
+        <div class="rule-box">
+          <h3>Rule 3: Punctuating Transition Adverbs</h3>
+          <p><strong>Therefore, Consequently, Thus, Hence, As a result, Accordingly</strong> follow a <strong>semicolon (;)</strong> or <strong>period (.)</strong> and take a <strong>comma (,)</strong> after them.</p>
+          <p class="bad">&#10007; There is acid in that bottle<strong>, therefore</strong> it must be handled carefully.</p>
+          <p class="good">&#10003; There is acid in that bottle<strong>; therefore,</strong> it must be handled carefully.</p>
+        </div>
+
+        <div class="rule-box">
+          <h3>Rule 4: Fixed Verb Collocations</h3>
+          <p>Use <strong>result in</strong> + effect and <strong>lead to</strong> + effect. With <em>The effect of X was...</em>, use an infinitive (<em>to + verb</em>).</p>
+          <p class="bad">&#10007; Delayed treatment often <strong>results to</strong> prolonged illness.</p>
+          <p class="good">&#10003; Delayed treatment often <strong>results in</strong> prolonged illness.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="feedback-loops" class="card">
+      <h2>4. Multiple Effects &amp; Circular Causal Loops</h2>
+      <p class="section-lead">
+        Causes can have multiple effects, and there can be a circular relationship between cause and effect.
+      </p>
+      <p style="font-size: 0.94rem; margin-bottom: 0.6rem;">
+        <strong>1. System Cascades (Multiple Effects):</strong> A single primary cause (e.g., <em>global warming</em>) can simultaneously affect glaciers, mountain snowlines, vegetation zones, wildlife migration, and sea levels—with one effect (melting glaciers) acting as the cause of another (sea-level rise).
+      </p>
+      <p style="font-size: 0.94rem;">
+        <strong>2. Circular Causal Loops:</strong> A sequence of effects can loop back to reinforce the initial cause (Unit 9, Stage 3):
+      </p>
+      <div class="loop-chain">
+        <span class="loop-node">Unemployment</span>
+        <span class="loop-arrow">&rarr;</span>
+        <span class="loop-node">Very little money</span>
+        <span class="loop-arrow">&rarr;</span>
+        <span class="loop-node">Few opportunities or amenities</span>
+        <span class="loop-arrow">&rarr;</span>
+        <span class="loop-node">Alcohol</span>
+        <span class="loop-arrow">&rarr;</span>
+        <span class="loop-node">Illness</span>
+        <span class="loop-arrow">&rarr;</span>
+        <span class="loop-node" style="border-color: #ef4444; color: #b91c1c;">? (Further Unemployment)</span>
+      </div>
+    </section>
+
+    <section id="interactive-lab" class="card">
+      <h2>5. Interactive Structure Explorer</h2>
+      <p class="section-lead">
+        Select an example from Unit 9 and switch between grammatical patterns to see how the sentence structure transforms.
+      </p>
+
+      <div class="builder-controls">
+        <div>
+          <label for="topicSelect">1. Choose Unit 9 Example:</label>
+          <select id="topicSelect">
+            <option value="demand">Economics: Increase in demand &rarr; Higher prices</option>
+            <option value="climate">Climate Science: Rising temperatures &rarr; Glacier retreat</option>
+            <option value="lab">Laboratory Science: Temperature fluctuation &rarr; Specimen loss</option>
+            <option value="medical">Medicine: Delayed treatment &rarr; Prolonged illness</option>
+          </select>
+        </div>
+        <div>
+          <label for="patternSelect">2. Choose Grammatical Pattern:</label>
+          <select id="patternSelect">
+            <option value="active">Active Causal Verb (Cause &rarr; Effect)</option>
+            <option value="passive">Passive / Prepositional (Effect &rarr; Cause)</option>
+            <option value="adverb">Semicolon + Transition Adverb (Cause &rarr; Effect)</option>
+            <option value="subordinate">Subordinating Conjunction (Because / Since)</option>
+            <option value="noun">Noun Phrase Lead-In (The cause/effect of...)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="builder-output" id="builderOutput"></div>
+    </section>
+  </div>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const matrixRows = document.querySelectorAll("#aidMatrix tbody tr");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+
+        matrixRows.forEach((row) => {
+          if (filter === "all" || row.getAttribute("data-cat") === filter) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+      });
+    });
+
+    const scenarios = {
+      demand: {
+        active: '<span class="hl-cause">An increase in demand</span> (often) <span class="hl-marker">causes / results in / leads to / produces</span> <span class="hl-effect">higher prices</span>.',
+        passive: '<span class="hl-effect">Higher prices</span> are (often) <span class="hl-marker">caused by / due to / because of / owing to</span> <span class="hl-cause">an increase in demand</span>.',
+        adverb: '<span class="hl-cause">The demand has increased</span><span class="hl-marker">; therefore, / consequently, / as a result, / thus,</span> <span class="hl-effect">the prices are higher</span>.',
+        subordinate: '<span class="hl-marker">Because / As / Since / Now (that)</span> <span class="hl-cause">the demand has increased</span>, <span class="hl-effect">the prices are higher</span>.',
+        noun: 'The <span class="hl-marker">cause of / reason for</span> <span class="hl-effect">higher prices</span> was <span class="hl-cause">an increase in demand</span>.',
+        note: 'Direct model from Unit 9 Structure and Vocabulary Aid (Pages 62–63).'
+      },
+      climate: {
+        active: '<span class="hl-cause">Rising global temperatures</span> have <span class="hl-marker">caused / led to</span> <span class="hl-effect">the rapid retreat of mountain glaciers</span>.',
+        passive: '<span class="hl-effect">Rapid glacier retreat</span> is largely <span class="hl-marker">due to / owing to</span> <span class="hl-cause">rising global temperatures</span>.',
+        adverb: '<span class="hl-cause">The climate has been growing much warmer</span><span class="hl-marker">; as a result, / consequently,</span> <span class="hl-effect">glaciers have been melting very rapidly</span>.',
+        subordinate: '<span class="hl-marker">Since / Because</span> <span class="hl-cause">the climate has grown warmer</span>, <span class="hl-effect">the snowline has retreated worldwide</span>.',
+        noun: 'One major <span class="hl-marker">effect / consequence of</span> <span class="hl-cause">rising temperatures</span> is <span class="hl-effect">the melting of glaciers</span>.',
+        note: 'Adapted from Unit 9, Stage 2 ("Climate", Pages 59–60).'
+      },
+      lab: {
+        active: '<span class="hl-cause">A sudden fluctuation in temperature</span> <span class="hl-marker">caused</span> <span class="hl-effect">the death of the laboratory specimens</span>.',
+        passive: '<span class="hl-effect">The laboratory specimens were killed</span> <span class="hl-marker">because of / due to / on account of</span> <span class="hl-cause">the fluctuation in temperature</span>.',
+        adverb: '<span class="hl-cause">The temperature fluctuated overnight</span><span class="hl-marker">; therefore, / hence,</span> <span class="hl-effect">the laboratory specimens were killed</span>.',
+        subordinate: '<span class="hl-effect">The laboratory specimens died</span> <span class="hl-marker">because / since</span> <span class="hl-cause">the temperature fluctuated</span>.',
+        noun: 'The <span class="hl-marker">effect of</span> <span class="hl-cause">the fluctuation in temperature</span> was <span class="hl-effect">to kill the laboratory specimens</span>.',
+        note: 'Adapted from Unit 9, Stage 1 (Pages 58–59).'
+      },
+      medical: {
+        active: '<span class="hl-cause">Delayed treatment</span> often <span class="hl-marker">results in / leads to</span> <span class="hl-effect">prolonged illness</span>.',
+        passive: '<span class="hl-effect">Prolonged illness</span> is often <span class="hl-marker">caused by / due to</span> <span class="hl-cause">delayed treatment</span>.',
+        adverb: '<span class="hl-cause">Treatment was delayed</span><span class="hl-marker">; consequently, / for this reason,</span> <span class="hl-effect">the illness was prolonged</span>.',
+        subordinate: '<span class="hl-marker">When / If</span> <span class="hl-cause">treatment is delayed</span>, <span class="hl-effect">(then) prolonged illness often follows</span>.',
+        noun: 'One <span class="hl-marker">result / consequence of</span> <span class="hl-cause">delayed treatment</span> is <span class="hl-effect">prolonged illness</span>.',
+        note: 'Adapted from Unit 9, Stage 1 & Structure Aid (Pages 58–63).'
+      }
+    };
+
+    const topicSelect = document.getElementById("topicSelect");
+    const patternSelect = document.getElementById("patternSelect");
+    const builderOutput = document.getElementById("builderOutput");
+
+    function updateBuilder() {
+      const t = scenarios[topicSelect.value];
+      const p = patternSelect.value;
+      builderOutput.innerHTML = `${t[p]}<div class="builder-note">${t.note}</div>`;
+    }
+
+    topicSelect.addEventListener("change", updateBuilder);
+    patternSelect.addEventListener("change", updateBuilder);
+    updateBuilder();
+  </script>
+</body>
+</html>
